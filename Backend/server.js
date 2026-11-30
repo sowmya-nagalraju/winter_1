@@ -1,36 +1,47 @@
 
-const express = require('express');
-const dns = require('dns');
-
-// Fix DNS resolution for MongoDB Atlas
-dns.setServers(['8.8.8.8', '1.1.1.1']);
-
-const mongoose = require('mongoose');
 require('dotenv').config();
 
-const app = express();
+const express = require('express');
+const helmet = require('helmet');
+const dns = require('dns');
+const connectDB = require('./config/db');
 
+dns.setServers(['8.8.8.8', '1.1.1.1']);
+
+const app = express();
+const errorHandler = require('./middleware/errorMiddleware');
+
+// Middleware
+app.use(helmet());
 app.use(express.json());
+
+// Task routes
+app.use('/tasks', require('./routes/taskRoutes'));
+
+// Error handling middleware
+app.use(errorHandler);
 
 // API route
 app.get('/api', (req, res) => {
+    console.log(res.getHeaders());
     res.send('Get API working successfully!');
 });
 
-// Connect MongoDB
-async function startServer() {
+// Server configuration
+const PORT = 3000;
+
+const startServer = async () => {
     try {
-        await mongoose.connect(process.env.MONGO_URI);
+        await connectDB();
 
-        console.log('MongoDB connected successfully!');
-
-        app.listen(3000, () => {
-            console.log('Server running on port 3000');
+        app.listen(PORT, () => {
+            console.log(`Server running on ${PORT}`);
         });
 
     } catch (error) {
-        console.error('MongoDB connection failed:', error);
+        console.error('Server startup failed:', error.message);
+        process.exit(1);
     }
-}
+};
 
 startServer();
