@@ -12,6 +12,7 @@ import Contact from './pages/Contact'
 import Navbar from './components/Navbar'
 import Products from './pages/Products'
 import ProductDetails from './pages/ProductDetails'
+import Task from './pages/Task'
 
 const App = () => {
   let name = "test"
@@ -23,6 +24,7 @@ const App = () => {
           <Route path="/about" Component={About}/>
           <Route path="/service" Component={Service}/>
           <Route path="/contact" Component={Contact}/>
+          <Route path="/task" Component={Task}/>
           <Route path="/products" Component={Products}/>
           <Route path="/productDetails/:id" Component={ProductDetails}/>
         </Routes>

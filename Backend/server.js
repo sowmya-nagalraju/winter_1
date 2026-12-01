@@ -4,30 +4,31 @@ require('dotenv').config();
 const express = require('express');
 const helmet = require('helmet');
 const dns = require('dns');
+const cors = require('cors');
 const connectDB = require('./config/db');
+const errorHandler = require('./middleware/errorMiddleware');
 
 dns.setServers(['8.8.8.8', '1.1.1.1']);
 
 const app = express();
-const errorHandler = require('./middleware/errorMiddleware');
 
-// Middleware
 app.use(helmet());
+
+app.use(cors());
+
 app.use(express.json());
 
-// Task routes
-app.use('/tasks', require('./routes/taskRoutes'));
+app.use('/tasks', require('./routes/taskRoutes'))
+app.use('/api',require('./routes/uploadRoutes'))
 
-// Error handling middleware
-app.use(errorHandler);
 
-// API route
 app.get('/api', (req, res) => {
     console.log(res.getHeaders());
     res.send('Get API working successfully!');
 });
 
-// Server configuration
+app.use(errorHandler);
+
 const PORT = 3000;
 
 const startServer = async () => {
