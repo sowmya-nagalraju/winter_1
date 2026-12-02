@@ -1,101 +1,108 @@
 
-const Task = require('../models/Task');
+const Task = require('../models/Task')
 
-const createTask = async (req, res,next) => {
+const createTask = async (req, res, next) => {
     try {
-        const { title, description,status, priority } = req.body;
+        const { title, description, status, priority } = req.body
 
         const task = await Task.create({
             title,
             description,
             status,
-            priority
-        });
+            priority,
+            user: req.user.id
+        })
 
         res.status(201).json({
             msg: "task created",
             data: task
-        });
-
-    } catch (error) {
-       next(error)
-    }
-};
-
-const getTasks = async (req, res,next) => {
-    try {
-        const tasks = await Task.find();
-
-        res.status(200).json({ data: tasks });
+        })
 
     } catch (error) {
         next(error)
     }
-};
+}
 
-const getTaskById = async (req, res,next) => {
+const getTasks = async (req, res, next) => {
     try {
-        const task = await Task.findById(req.params.id);
+        const tasks = await Task.find({ user: req.user.id })
+
+        res.status(200).json({ data: tasks })
+
+    } catch (error) {
+        next(error)
+    }
+}
+
+const getTaskById = async (req, res, next) => {
+    try {
+        const task = await Task.findOne({
+            _id: req.params.id,
+            user: req.user.id
+        })
 
         if (!task) {
             return res.status(404).json({
                 msg: "no task matching id"
-            });
+            })
         }
 
-        res.status(200).json({ data: task });
+        res.status(200).json({ data: task })
 
     } catch (error) {
         next(error)
     }
-};
+}
 
-const updateTask = async (req, res,next) => {
+const updateTask = async (req, res, next) => {
     try {
-        const task = await Task.findByIdAndUpdate(
-            req.params.id,
-            req.body,
+        const task = await Task.findOneAndUpdate(
             {
-                new: true,
-                runValidators: true
-            }
-        );
+                _id: req.params.id,
+                user: req.user.id
+            },
+            req.body,
+            { new: true, runValidators: true }
+        )
 
         if (!task) {
             return res.status(404).json({
                 msg: "no task matching id"
-            });
+            })
         }
 
         res.status(200).json({
-            msg: "task updated successfully",
+            msg: "Task updated successfully",
             data: task
-        });
+        })
 
     } catch (error) {
         next(error)
     }
-};
+}
 
-const deleteTask = async (req, res,next) => {
+const deleteTask = async (req, res, next) => {
     try {
-        const task = await Task.findByIdAndDelete(req.params.id);
+        const task = await Task.findOneAndDelete({
+            _id: req.params.id,
+            user: req.user.id
+        })
 
         if (!task) {
             return res.status(404).json({
                 msg: "no task matching id"
-            });
+            })
         }
 
         res.status(200).json({
-            msg: "task deleted successfully",
+            msg: "Task deleted successfully",
             data: task
-        });
+        })
 
     } catch (error) {
         next(error)
     }
-};
+}
 
 module.exports = {
     createTask,
@@ -103,4 +110,4 @@ module.exports = {
     getTaskById,
     updateTask,
     deleteTask
-};
+}

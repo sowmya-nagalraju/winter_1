@@ -5,6 +5,7 @@ const express = require('express');
 const helmet = require('helmet');
 const dns = require('dns');
 const cors = require('cors');
+const cookieParser = require('cookie-parser');
 const connectDB = require('./config/db');
 const errorHandler = require('./middleware/errorMiddleware');
 
@@ -12,21 +13,31 @@ dns.setServers(['8.8.8.8', '1.1.1.1']);
 
 const app = express();
 
-app.use(helmet());
+app.use(
+    cors({
+        origin: 'http://localhost:5173',
+        credentials: true,
+    }),
+);
 
-app.use(cors());
+app.use(helmet());
 
 app.use(express.json());
 
-app.use('/tasks', require('./routes/taskRoutes'))
-app.use('/api',require('./routes/uploadRoutes'))
+// Read cookies from incoming requests
+app.use(cookieParser());
 
+// Routes
+app.use('/auth', require('./routes/authRoutes'));
+app.use('/tasks', require('./routes/taskRoutes'));
+app.use('/api', require('./routes/uploadRoutes'));
 
 app.get('/api', (req, res) => {
     console.log(res.getHeaders());
     res.send('Get API working successfully!');
 });
 
+// Error handler should be last
 app.use(errorHandler);
 
 const PORT = 3000;

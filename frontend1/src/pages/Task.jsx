@@ -22,7 +22,7 @@ const Task = () => {
             const response = await API.get('/tasks/getTask')
             setTasks(response.data.data)
         } catch (error) {
-            console.log("Error fetching tasks", error);
+            console.log("Error fetching tasks", error)
         }
     }
 
@@ -33,20 +33,23 @@ const Task = () => {
     // Creating and updating
     const handleSubmit = async (e) => {
         e.preventDefault()
+
         try {
             if (editing) {
-                await API.put(`/tasks/updateTask/${editId}`, formData)
+                await API.put(`/tasks/update/${editId}`, formData)
+                alert('Task updated successfully')
             }
             else {
                 await API.post('/tasks/create', formData)
                 alert('Task created successfully')
             }
-        } catch (error) {
-            console.log("Error saving Task", error);
-        }
 
-        fetchTasks()
-        resetForm()
+            await fetchTasks()
+            resetForm()
+
+        } catch (error) {
+            console.log("Error saving Task", error)
+        }
     }
 
     const resetForm = () => {
@@ -73,9 +76,9 @@ const Task = () => {
 
     const handleDelete = async (id) => {
         try {
-            await API.delete(`/tasks/deleteTask/${id}`)
+            await API.delete(`/tasks/delete/${id}`)
             alert('Task deleted successfully')
-            fetchTasks()
+            await fetchTasks()
         } catch (error) {
             console.log('Error deleting Task', error)
         }
@@ -85,12 +88,14 @@ const Task = () => {
         <div className="bg-gray-100 p-6">
             <h1 className="text-3xl font-bold">Task management</h1>
             <p className="text-gray-200 mt-2">Manage daily Task</p>
+
             <Card>
                 <CardHeader>
                     <CardTitle>
                         {editing ? "Edit Task" : "Create Task"}
                     </CardTitle>
                 </CardHeader>
+
                 <CardContent>
                     <TaskForm
                         formData={formData}
@@ -98,11 +103,18 @@ const Task = () => {
                         onSubmit={handleSubmit}
                         editing={editing}
                     />
-                    {editing && <Button>cancel Editing</Button>}
+
+                    {editing && (
+                        <Button type="button" onClick={resetForm}>
+                            cancel Editing
+                        </Button>
+                    )}
                 </CardContent>
             </Card>
+
             <div className="text-xl font-bold">
                 <h2>All Task:{tasks.length}</h2>
+
                 <TaskList
                     tasks={tasks}
                     onEdit={handleEdit}

@@ -1,8 +1,9 @@
+
 import React from 'react'
 import Students from './components/Students'
-import {Button} from '@/components/ui/button'
+import { Button } from '@/components/ui/button'
 import Count from './hooks/Count'
-import Register from './hooks/Register'
+import Register from './components/Register'
 import Users from './hooks/Users'
 import { Route, Routes } from 'react-router-dom'
 import Home from './pages/Home'
@@ -13,28 +14,27 @@ import Navbar from './components/Navbar'
 import Products from './pages/Products'
 import ProductDetails from './pages/ProductDetails'
 import Task from './pages/Task'
+import Login from './components/Login'
 
 const App = () => {
   let name = "test"
+
   return (
     <>
-        <Navbar/>
-        <Routes>
-          <Route path="/" Component={Home}/>
-          <Route path="/about" Component={About}/>
-          <Route path="/service" Component={Service}/>
-          <Route path="/contact" Component={Contact}/>
-          <Route path="/task" Component={Task}/>
-          <Route path="/products" Component={Products}/>
-          <Route path="/productDetails/:id" Component={ProductDetails}/>
-        </Routes>
+      <Navbar />
 
-       {/*} <div classname="p1-96">App</div> */}
-        
-        
-        
+      <Routes>
+        <Route path="/" Component={Home} />
+        <Route path="/about" Component={About} />
+        <Route path="/service" Component={Service} />
+        <Route path="/contact" Component={Contact} />
+        <Route path="/task" Component={Task} />
+        <Route path="/login" Component={Login} />
+        <Route path="/register" Component={Register} />
+        <Route path="/products" Component={Products} />
+        <Route path="/productDetails/:id" Component={ProductDetails} />
+      </Routes>
     </>
-   
   )
 }
 

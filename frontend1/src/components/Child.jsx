@@ -1,5 +1,5 @@
-import React from 'react'
-import Greeting from './Greeting'
+import Greeting from "./Greeting"
+
 const Child = () => {
   return (
     <div>
@@ -7,5 +7,4 @@ const Child = () => {
     </div>
   )
 }
-
 export default Child

@@ -1,5 +1,5 @@
-import { StudentContext } from '@/StudentContext'
-import React, { useContext } from 'react'
+import { StudentContext } from "@/StudentContext"
+import { useContext } from "react"
 
 const Greeting = () => {
     let StudentName =useContext(StudentContext)
@@ -9,5 +9,4 @@ const Greeting = () => {
     </div>
   )
 }
-
 export default Greeting
