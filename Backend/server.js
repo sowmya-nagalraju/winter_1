@@ -31,6 +31,7 @@ app.use(cookieParser());
 app.use('/auth', require('./routes/authRoutes'));
 app.use('/tasks', require('./routes/taskRoutes'));
 app.use('/api', require('./routes/uploadRoutes'));
+app.use('/ai', require('./routes/aiRoutes'))
 
 app.get('/api', (req, res) => {
     console.log(res.getHeaders());
