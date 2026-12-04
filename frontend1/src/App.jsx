@@ -16,6 +16,9 @@ import ProductDetails from './pages/ProductDetails'
 import Task from './pages/Task'
 import Login from './components/Login'
 import AIChat from './pages/AIChat'
+import Chat from "./components/Chat";
+import { Socket } from 'socket.io-client'
+import SocketDemo from './SocketDemo'
 
 const App = () => {
   let name = "test"
@@ -23,6 +26,7 @@ const App = () => {
   return (
     <>
       <Navbar />
+      
 
       <Routes>
         <Route path="/" Component={Home} />
@@ -30,6 +34,7 @@ const App = () => {
         <Route path="/service" Component={Service} />
         <Route path="/contact" Component={Contact} />
         <Route path="/task" Component={Task} />
+        <Route path="/chat" Component={Chat} />
         <Route path="/login" Component={Login} />
         <Route path="/ai" Component={AIChat} />
         <Route path="/register" Component={Register} />

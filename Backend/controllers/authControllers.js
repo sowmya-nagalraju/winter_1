@@ -45,10 +45,12 @@ const login=async(req,res)=>{
             expiresIn:"1d"
           }
         )
-        res.cookie("token",token,{
-            httpOnly:true,
-            sameSite:"lax",
-        })
+        res.cookie("token", token, {
+          httpOnly: true,
+          secure: false,
+          sameSite: "lax",
+          path: "/",
+});
         res.status(200).json({
             jwtToken:token,
             msg:"Login Successful",
