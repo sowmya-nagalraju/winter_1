@@ -1,5 +1,5 @@
 
-require('dotenv').config();
+require('dotenv').config({quiet: true});
 
 const express = require('express');
 const helmet = require('helmet');
@@ -95,4 +95,8 @@ const startServer = async () => {
     }
 };
 
-startServer();
+
+if (require.main === module) {
+    startServer();
+}
+module.exports = app;
