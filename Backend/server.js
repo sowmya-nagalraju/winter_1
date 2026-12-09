@@ -17,7 +17,10 @@ const app = express();
 
 app.use(
     cors({
-        origin: 'http://localhost:5173',
+        origin: [
+            'http://localhost:5173',
+            'https://winter-1.vercel.app',
+        ],
         credentials: true,
     }),
 );
@@ -51,11 +54,11 @@ const startServer = async () => {
         const server = http.createServer(app);
 
         const io = new Server(server, {
-            cors: {
-                origin: 'https://winter-1.vercel.app/',
-                credentials: true,
-            },
-        });
+    cors: {
+        origin: 'https://winter-1.vercel.app',
+        credentials: true,
+    },
+});
 
         // Initialize authenticated one-to-one chat
         require('./sockets/chatSocket')(io);
