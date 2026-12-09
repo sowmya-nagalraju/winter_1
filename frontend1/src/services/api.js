@@ -2,7 +2,7 @@
 import axios from "axios"
 
 const API = axios.create({
-    baseURL: 'http://localhost:3000',
+    baseURL: 'https://winter-1.onrender.com' || 'http://localhost:3000',
     withCredentials: true,
 })
 
