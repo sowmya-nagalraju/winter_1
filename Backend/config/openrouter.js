@@ -1,9 +1,13 @@
 
-const OpenAI = require('openai')
+const OpenAI = require('openai');
 
-const openrouter = new OpenAI({
-    baseURL: "https://openrouter.ai/api/v1",
-    apiKey: process.env.OPENROUTER_API_KEY,
-})
+let openrouter = null;
 
-module.exports = openrouter
+if (process.env.OPENROUTER_API_KEY) {
+    openrouter = new OpenAI({
+        baseURL: "https://openrouter.ai/api/v1",
+        apiKey: process.env.OPENROUTER_API_KEY,
+    });
+}
+
+module.exports = openrouter;

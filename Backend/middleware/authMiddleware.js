@@ -1,16 +1,42 @@
-const jwt=require('jsonwebtoken')
-const protect=(req,res,next)=>{
+
+const jwt = require('jsonwebtoken');
+
+const protect = (req, res, next) => {
     try {
-        const token=req.cookies.token;
-        if(!token){
-            return res.status(400).json({msg:"please login"})
+        // Read token from Authorization header first
+        let token;
+
+        if (
+            req.headers.authorization &&
+            req.headers.authorization.startsWith('Bearer ')
+        ) {
+            token = req.headers.authorization.split(' ')[1];
         }
-        const decoded=jwt.verify(token,process.env.JWT_SECRET)
-        req.user=decoded
-        next()
+
+        // If no header token, check cookies
+        if (!token && req.cookies) {
+            token = req.cookies.token;
+        }
+
+        // No token provided
+        if (!token) {
+            return res.status(401).json({
+                msg: "Please login"
+            });
+        }
+
+        // Verify JWT token
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+        req.user = decoded;
+
+        next();
 
     } catch (error) {
-        res.status(400).json({msg:"Invalid token"})
+        return res.status(401).json({
+            msg: "Invalid or expired token"
+        });
     }
-}
-module.exports={protect}
+};
+
+module.exports = { protect };

@@ -1,17 +1,27 @@
-const openrouter = require('../config/openrouter')
+
+const openrouter = require('../config/openrouter');
 
 const askAi = async (req, res) => {
     try {
-        console.log(req.body);
-
         const { prompt } = req.body;
 
         if (typeof prompt !== 'string' || !prompt.trim()) {
-            return res.status(400).json({ message: "prompt is required" });
+            return res.status(400).json({
+                message: "prompt is required"
+            });
         }
 
         if (prompt.length > 2000) {
-            return res.status(400).json({ message: "prompt is too long" });
+            return res.status(400).json({
+                message: "prompt is too long"
+            });
+        }
+
+        // Check whether the API key is configured
+        if (!openrouter) {
+            return res.status(503).json({
+                message: "AI service is not configured. Please add OPENROUTER_API_KEY."
+            });
         }
 
         const response = await openrouter.chat.completions.create({
@@ -31,6 +41,7 @@ const askAi = async (req, res) => {
 
     } catch (error) {
         console.error("AI Error:", error);
+
         return res.status(500).json({
             message: error.message
         });

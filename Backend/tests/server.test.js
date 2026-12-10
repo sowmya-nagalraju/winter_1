@@ -1,24 +1,34 @@
-require('dotenv').config()
-const request=require('supertest')
-const jwt=require('jsonwebtoken')
-const app=require('../server')
 
-describe("JWT authentication",()=>{
-    //no token
-    test("should reject req without token",async()=>{
-        const res=await request(app).get('/tasks/getTask')
-        expect(res.statusCode).toBe(401)
-    })
+require('dotenv').config();
 
-    //value token
-    test("allow request with valid token",async()=>{
-        const validToken=jwt.sign(
-            {id:"123"},
-            process.env.JWT_SECRET,
-        )
-        const res=await request(app).get("/tasks/getTask") .set("Authorization", `Bearer ${validToken}`)
+jest.mock('../models/Task', () => ({
+    find: jest.fn().mockResolvedValue([])
+}));
 
-        expect(res.statusCode).toBe(200)
-        expect(res.body.success).toBe(true)
-    })
-})
+const request = require('supertest');
+const jwt = require('jsonwebtoken');
+const app = require('../server');
+
+describe("JWT authentication", () => {
+
+    test("should reject request without token", async () => {
+        const res = await request(app).get('/tasks/getTask');
+
+        expect(res.statusCode).toBe(401);
+    });
+
+    test("should allow request with valid token", async () => {
+        const validToken = jwt.sign(
+            { id: "507f1f77bcf86cd799439011" },
+            process.env.JWT_SECRET
+        );
+
+        const res = await request(app)
+            .get('/tasks/getTask')
+            .set("Authorization", `Bearer ${validToken}`);
+
+        expect(res.statusCode).toBe(200);
+        expect(Array.isArray(res.body.data)).toBe(true);
+    });
+
+});
