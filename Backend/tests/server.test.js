@@ -1,6 +1,10 @@
 
 require('dotenv').config();
 
+// Use a test-only secret when JWT_SECRET is not available in CI
+process.env.JWT_SECRET =
+    process.env.JWT_SECRET || 'test-only-jwt-secret';
+
 jest.mock('../models/Task', () => ({
     find: jest.fn().mockResolvedValue([])
 }));
